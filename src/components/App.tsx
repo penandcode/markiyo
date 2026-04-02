@@ -1,5 +1,13 @@
 "use client"
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import mixpanel from "mixpanel-browser";
+
+// --- Project Instrumentation: Industrial Metrics Paradigm ---
+mixpanel.init('dabaf987541967dc5903f75033ae5cd1', {
+  autocapture: true,
+  record_sessions_percent: 100,
+  api_host: 'https://api-eu.mixpanel.com',
+});
 import { useRouter } from 'next/navigation';
 import '../app/App.css';
 
@@ -71,6 +79,12 @@ function App() {
     if (window.innerWidth < 768) {
       setView('editor');
     }
+
+    // Industrial Instrumentation: Document Initial Sanctuary Entry
+    mixpanel.track('Sanctuary Entry', { 
+        habitat: window.innerWidth < 768 ? 'mobile' : 'desktop',
+        timestamp: new Date().toISOString() 
+    });
   }, []);
 
   const activeNote = notes.find(n => n.id === activeNoteId) || notes[0];
