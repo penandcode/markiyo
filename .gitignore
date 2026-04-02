@@ -7,12 +7,27 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Node modules
 node_modules
+npm-cache
+
+# Compilation Artifacts
 dist
 dist-ssr
-*.local
+build
+out
 
-# Editor directories and files
+# Next.js Focal Engine
+.next/
+
+# Environment Habitat
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor Technical Metadata
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -23,4 +38,14 @@ dist-ssr
 *.sln
 *.sw?
 
-backend
+# Project Technical Depth
+backend/
+coverage/
+
+# Next.js specific exclusions
+next-env.d.ts
+.pnpm-debug.log*
+.yarn-debug.log*
+.yarn-error.log*
+.vsc-index/
+.vsc-test-internal/

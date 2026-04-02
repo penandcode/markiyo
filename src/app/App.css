@@ -1,0 +1,63 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Typography Hub Paradigms */
+.font-sans { font-family: var(--font-inter), system-ui, sans-serif; }
+.font-serif { font-family: 'Georgia', 'Times New Roman', serif; }
+.font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; }
+
+.glass {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+textarea {
+  scrollbar-gutter: stable;
+}
+
+/* Typography Hub: Relative Focal Scaling Protocol */
+.writing-canvas {
+  font-size: 16px; /* Default Reference */
+}
+
+/* Hardening relative proportions for industrial drafting */
+.writing-canvas h1, 
+.writing-canvas .h1 { font-size: 2.25em !important; }
+.writing-canvas h2, 
+.writing-canvas .h2 { font-size: 1.8em !important; }
+.writing-canvas h3, 
+.writing-canvas .h3 { font-size: 1.5em !important; }
+.writing-canvas h4, 
+.writing-canvas .h4 { font-size: 1.25em !important; }
+.writing-canvas p, 
+.writing-canvas li, 
+.writing-canvas table,
+.writing-canvas blockquote { font-size: 1em !important; }
+
+/* Scientific Tables & Data Habitat */
+.writing-canvas table th,
+.writing-canvas table td {
+  font-size: 0.9em !important;
+  line-height: 1.5;
+}
+
+/* Focal Technical Code Habitation */
+.writing-canvas pre,
+.writing-canvas code {
+  font-size: 0.85em !important;
+}
