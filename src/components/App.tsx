@@ -142,6 +142,7 @@ function App() {
   const [isResizing, setIsResizing] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const [selectedWord, setSelectedWord] = useState('');
   
   // Workspace Gestures
   const [swipeStart, setSwipeStart] = useState<number | null>(null);
@@ -405,6 +406,29 @@ function App() {
     }
   };
 
+  const handleSelect = (e: React.SyntheticEvent<HTMLTextAreaElement>) => {
+    const { selectionStart, selectionEnd, value } = e.currentTarget;
+    if (selectionStart !== selectionEnd) {
+      const selection = value.substring(selectionStart, selectionEnd).trim();
+      if (selection.length > 1 && selection.length < 50) {
+        // --- High-Performance Debouncing ---
+        const lastSelection = (window as any).__last_selection_zen;
+        if (lastSelection === selection) return;
+        (window as any).__last_selection_zen = selection;
+        
+        const timeoutId = (window as any).__selection_timeout_zen;
+        if (timeoutId) clearTimeout(timeoutId);
+        (window as any).__selection_timeout_zen = setTimeout(() => {
+            setSelectedWord(selection);
+        }, 150);
+      } else {
+        setSelectedWord('');
+      }
+    } else {
+      setSelectedWord('');
+    }
+  };
+
   const insertText = (before: string, after: string = '') => {
     const el = textareaRef.current;
     if (!el) return;
@@ -439,7 +463,7 @@ function App() {
   if (!mounted) return <div className="h-screen bg-zen-bg" />;
 
   return (
-    <div className={`h-screen flex flex-col bg-zen-bg text-zen-text transition-colors duration-700 font-sans selection:bg-zen-accent/20`}>
+    <div className={`h-screen flex flex-col bg-zen-bg text-zen-text transition-colors duration-700 font-sans selection:bg-zen-accent selection:text-white`}>
          {/* Adaptive Design Token: Mobile Bottom Nav Padding */}
          <div className={`flex flex-col transition-all duration-1000 flex-1 overflow-hidden ${isMobile ? 'pb-20' : ''}`}>
          
@@ -520,6 +544,7 @@ function App() {
                         style={{ fontSize: `${fontSize}px` }}
                         onChange={(e) => setCode(e.target.value)}
                         onKeyDown={handleKeyDown}
+                        onSelect={handleSelect}
                         onScroll={handleEditorScroll}
                         spellCheck="false"
                         autoFocus
@@ -555,6 +580,7 @@ function App() {
                         code={code} 
                         isZen={isZen} 
                         fontSize={fontSize}
+                        selectedWord={selectedWord}
                         onScroll={handlePreviewScroll}
                     />
                 </div>

@@ -17,6 +17,7 @@ export const SlashMenu = ({ position, onSelect, onClose }: SlashMenuProps) => {
     { label: 'Mermaid Diagram', icon: <Icons.Zap size={14} />, cmd: '```mermaid\ngraph TD\n  A --> B\n```' },
     { label: 'LaTeX Block', icon: <Icons.Zap size={14} />, cmd: '$$\n\\sum_{i=1}^{n} e^x\n$$' },
     { label: 'LaTeX Inline', icon: <Icons.Italic size={14} />, cmd: '$E=mc^2$' },
+    { label: 'Highlight', icon: <Icons.Bold size={14} />, cmd: '==  ==' },
     { label: 'Blockquote', icon: <Icons.Zap size={14} />, cmd: '> ' },
   ];
 

@@ -43,6 +43,11 @@
         @apply transition-colors duration-700 antialiased;
         font-family: 'Inter', -apple-system, sans-serif;
     }
+
+    ::selection {
+        background-color: rgba(var(--zen-accent-rgb), 0.25);
+        color: inherit;
+    }
     
     * {
         @apply transition-colors duration-500;

@@ -11,6 +11,7 @@ export const Toolbar = ({ isZen, onInsert }: ToolbarProps) => {
     { icon: <Icons.Italic />, action: () => onInsert('_', '_') },
     { icon: <Icons.List />, action: () => onInsert('- ') },
     { icon: <Icons.Link />, action: () => onInsert('[', '](url)') },
+    { icon: <Icons.Edit />, action: () => onInsert('==', '==') },
     { icon: <Icons.Split />, action: () => onInsert('```mermaid\ngraph TD\n  A --> B\n```') },
   ];
 

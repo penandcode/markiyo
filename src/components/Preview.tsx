@@ -15,11 +15,12 @@ interface PreviewProps {
   isZen: boolean;
   fontSize?: number;
   fontFamily?: 'sans' | 'serif' | 'mono';
+  selectedWord?: string;
   onScroll?: (e: React.UIEvent<HTMLDivElement>) => void;
 }
 
 export const Preview = React.forwardRef<HTMLDivElement, PreviewProps>(
-  ({ code, isZen, fontSize, fontFamily, onScroll }, ref) => {
+  ({ code, isZen, fontSize, fontFamily, selectedWord, onScroll }, ref) => {
   
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -70,13 +71,22 @@ export const Preview = React.forwardRef<HTMLDivElement, PreviewProps>(
     }
   }, [code]);
 
+  // --- Phase A: Content Hydration Protocol (Expensive) ---
   useEffect(() => {
     if (scrollRef.current) {
         const doc = scrollRef.current;
-        if (window.Prism) window.Prism.highlightAllUnder(doc);
+        const container = doc.querySelector('.sanctuary-content-root');
+        if (!container) return;
 
+        // Atomic Hydration
+        container.innerHTML = htmlContent;
+
+        // 1. Prism Syntax Highlighting
+        if (window.Prism) window.Prism.highlightAllUnder(container);
+
+        // 2. Katex Mathematical Protocols
         if (window.katex) {
-            const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT, null);
+            const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
             let node;
             const nodesToProcess: { node: Text; text: string }[] = [];
             while (node = walker.nextNode()) {
@@ -84,48 +94,103 @@ export const Preview = React.forwardRef<HTMLDivElement, PreviewProps>(
             }
 
             nodesToProcess.forEach(({ node, text }) => {
-                const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g);
-                if (parts.length > 1) {
-                    const fragment = document.createDocumentFragment();
-                    parts.forEach(part => {
-                        if (part.startsWith('$$') && part.endsWith('$$')) {
-                            const span = document.createElement('span');
-                            window.katex.render(part.slice(2, -2), span, { displayMode: true, throwOnError: false });
-                            fragment.appendChild(span);
-                        } else if (part.startsWith('$') && part.endsWith('$')) {
-                            const span = document.createElement('span');
-                            window.katex.render(part.slice(1, -1), span, { displayMode: false, throwOnError: false });
-                            fragment.appendChild(span);
-                        } else {
-                            fragment.appendChild(document.createTextNode(part));
-                        }
-                    });
-                    node.parentNode?.replaceChild(fragment, node);
-                }
+                try {
+                    const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g);
+                    if (parts.length > 1) {
+                        const fragment = document.createDocumentFragment();
+                        parts.forEach(part => {
+                            if (part.startsWith('$$') && part.endsWith('$$')) {
+                                const span = document.createElement('span');
+                                window.katex.render(part.slice(2, -2), span, { displayMode: true, throwOnError: false });
+                                fragment.appendChild(span);
+                            } else if (part.startsWith('$') && part.endsWith('$')) {
+                                const span = document.createElement('span');
+                                window.katex.render(part.slice(1, -1), span, { displayMode: false, throwOnError: false });
+                                fragment.appendChild(span);
+                            } else {
+                                fragment.appendChild(document.createTextNode(part));
+                            }
+                        });
+                        node.parentNode?.replaceChild(fragment, node);
+                    }
+                } catch (e) {}
             });
         }
 
-        const mermaidBlocks = doc.querySelectorAll('pre code.language-mermaid');
+        // 3. Mermaid Visualizing Protocols
+        const mermaidBlocks = container.querySelectorAll('pre code.language-mermaid');
         mermaidBlocks.forEach((block) => {
-            const container = document.createElement('div');
-            container.className = 'mermaid-container my-8 flex justify-center w-full';
-            block.parentElement?.parentElement?.replaceChild(container, block.parentElement);
+            const m_container = document.createElement('div');
+            m_container.className = 'mermaid-container my-8 flex justify-center w-full';
+            block.parentElement?.parentElement?.replaceChild(m_container, block.parentElement);
             
             if (window.mermaid) {
                const id = `mermaid-${Math.random().toString(36).substr(2, 9)}`;
                window.mermaid.render(id, block.textContent || "")
                  .then((res: any) => {
-                     // Handle both string and {svg} response patterns
-                     container.innerHTML = res.svg || res;
+                     m_container.innerHTML = res.svg || res;
                  })
                  .catch(() => {
-                     // Graceful failure for in-progress drafting
-                     container.innerHTML = `<div class="p-8 border border-dashed border-zen-border rounded-3xl flex flex-col items-center justify-center gap-4 opacity-20 w-full min-h-[100px]"><span class="text-[10px] font-black uppercase tracking-[0.4em]">Visualizing Drafting Protocol...</span></div>`;
+                     m_container.innerHTML = `<div class="p-8 border border-dashed border-zen-border rounded-3xl flex flex-col items-center justify-center gap-4 opacity-20 w-full min-h-[100px] text-[10px] uppercase tracking-widest font-bold">Visualizing...</div>`;
                  });
             }
         });
     }
-  }, [htmlContent, frontmatter]);
+  }, [htmlContent]);
+
+  // --- Phase B: Focal Synchronization Protocol (Optimized) ---
+  useEffect(() => {
+    if (scrollRef.current) {
+        const container = scrollRef.current.querySelector('.sanctuary-content-root');
+        if (!container) return;
+
+        // 1. Instant Cleanliness Protocol
+        const marks = container.querySelectorAll('mark.selection-focal-point');
+        marks.forEach(mark => {
+            const text = mark.textContent || "";
+            mark.parentNode?.replaceChild(document.createTextNode(text), mark);
+        });
+
+        // 2. High-Performance Injection
+        if (selectedWord && selectedWord.trim().length > 1) {
+            const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+            let node;
+            const nodesToProcess: { node: Text; text: string }[] = [];
+            while (node = walker.nextNode()) {
+                const text = node.textContent;
+                if (text && text.toLowerCase().includes(selectedWord.toLowerCase())) {
+                    const parent = node.parentElement;
+                    // Ensure we don't highlight math or script tags
+                    if (parent && !['SCRIPT', 'STYLE', 'BUTTON'].includes(parent.tagName)) {
+                        nodesToProcess.push({ node: node as Text, text });
+                    }
+                }
+            }
+
+            nodesToProcess.forEach(({ node, text }) => {
+                if (!node.parentNode) return;
+                try {
+                    const regex = new RegExp(`(${selectedWord.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
+                    const parts = text.split(regex);
+                    if (parts.length > 1) {
+                        const fragment = document.createDocumentFragment();
+                        parts.forEach(part => {
+                            if (part.toLowerCase() === selectedWord.toLowerCase()) {
+                                const mark = document.createElement('mark');
+                                mark.className = 'selection-focal-point bg-zen-accent/30 text-inherit rounded-md px-1 ring-1 ring-zen-accent/20 transition-all duration-300';
+                                mark.textContent = part;
+                                fragment.appendChild(mark);
+                            } else if (part) {
+                                fragment.appendChild(document.createTextNode(part));
+                            }
+                        });
+                        node.parentNode.replaceChild(fragment, node);
+                    }
+                } catch (e) {}
+            });
+        }
+    }
+  }, [selectedWord]);
 
   return (
     <div 
@@ -167,7 +232,7 @@ export const Preview = React.forwardRef<HTMLDivElement, PreviewProps>(
             </table>
           </div>
         )}
-        <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
+        <div className="sanctuary-content-root" dangerouslySetInnerHTML={{ __html: htmlContent }} />
       </div>
     </div>
   );
