@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@types/mixpanel-browser": "^2.60.0",
-    "axios": "^1.6.7",
+    "axios": "^1.18.0",
     "clsx": "^2.1.0",
     "lucide-react": "^1.7.0",
     "mixpanel-browser": "^2.77.0",
